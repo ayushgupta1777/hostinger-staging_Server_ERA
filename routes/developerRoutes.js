@@ -4,9 +4,13 @@ import {
     getAllUsersMaster, getUserActivityHistory, forceResetPassword,
     getServerHealth, getFinancials, getGeoPresence,
     getErrorLogs, getDeviceIntel, getSecurityAlerts,
-    suspendUser, unsuspendUser, toggleMaintenanceMode, getMaintenanceStatus,
+    suspendUser, unsuspendUser,
     getLiveOrders
 } from '../controllers/developerController.js';
+import {
+    toggleMaintenanceMode,
+    getMaintenanceStatus
+} from '../controllers/maintenanceController.js';
 
 const router = express.Router();
 
