@@ -5,19 +5,14 @@ import {
   getSubcategoriesByParent,
   getSearchSuggestions
 } from '../controllers/searchController.js';
+import { maintenanceModeGate } from '../middleware/maintenanceMode.js';
 
 const router = express.Router();
 
-// Global search (products + categories + subcategories)
-router.get('/', globalSearch);
-
-// Search suggestions
-router.get('/suggestions', getSearchSuggestions);
-
-// Get products by category/subcategory
-router.get('/category/:categoryId', searchByCategory);
-
-// Get subcategories by parent
-router.get('/category/:parentId/subcategories', getSubcategoriesByParent);
+// Public discovery endpoints must stop returning catalog data during maintenance.
+router.get('/', maintenanceModeGate, globalSearch);
+router.get('/suggestions', maintenanceModeGate, getSearchSuggestions);
+router.get('/category/:categoryId', maintenanceModeGate, searchByCategory);
+router.get('/category/:parentId/subcategories', maintenanceModeGate, getSubcategoriesByParent);
 
 export default router;

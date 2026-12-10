@@ -1,5 +1,6 @@
 import express from 'express';
 import { protect, authorize } from '../middleware/auth.js';
+import { maintenanceModeGate } from '../middleware/maintenanceMode.js';
 import {
   getBanners,
   getAllBanners,
@@ -10,7 +11,7 @@ import {
 
 const router = express.Router();
 
-router.get('/', getBanners);
+router.get('/', maintenanceModeGate, getBanners);
 router.get('/all', protect, authorize('admin'), getAllBanners);
 router.post('/', protect, authorize('admin'), createBanner);
 router.put('/:id', protect, authorize('admin'), updateBanner);

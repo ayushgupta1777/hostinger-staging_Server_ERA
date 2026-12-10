@@ -14,18 +14,19 @@ import {
   getSubcategoriesByParent
 } from '../controllers/productController.js';
 import { protect, authorize } from '../middleware/auth.js';
+import { maintenanceModeGate } from '../middleware/maintenanceMode.js';
 import { productValidation, validate } from '../middleware/validation.js';
 import { uploadProduct } from '../middleware/fileUpload.js';
 
 const router = express.Router();
 
-// Public routes
-router.get('/', getProducts);
-router.get('/featured', getFeaturedProducts);
-router.get('/:id', getProduct);
-router.get('/categories/:parentId/subcategories', getSubcategoriesByParent);
+// Public storefront routes must be gated too; they do not pass through protect.
+router.get('/', maintenanceModeGate, getProducts);
+router.get('/featured', maintenanceModeGate, getFeaturedProducts);
+router.get('/:id', maintenanceModeGate, getProduct);
+router.get('/categories/:parentId/subcategories', maintenanceModeGate, getSubcategoriesByParent);
 
-// Protected routes (Vendor/Admin)
+// Protected routes (Vendor/Admin). protect also enforces maintenance mode.
 router.use(protect);
 
 router.get('/vendor/my-products', authorize('vendor'), getVendorProducts);
